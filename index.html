@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dynamic Table</title>
+</head>
+<body>
+
+<h2>Student Table</h2>
+
+<table border="1" id="studentTable">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Marks</th>
+            <th>Result</th>
+        </tr>
+    </thead>
+    <tbody></tbody>
+</table>
+
+<script>
+    const students = [
+        { name: "Aman", marks: 80 },
+        { name: "Riya", marks: 45 },
+        { name: "John", marks: 60 }
+    ];
+
+    const tbody = document.querySelector("#studentTable tbody");
+
+    students.forEach(student => {
+        const row = document.createElement("tr");
+        const result = student.marks >= 50 ? "Pass" : "Fail";
+
+        row.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.marks}</td>
+            <td>${result}</td>
+        `;
+
+        tbody.appendChild(row);
+    });
+</script>
+
+</body>
+</html>
